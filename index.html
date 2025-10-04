@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SkillSwap — Scambia competenze vicino a te</title>
+  <meta name="description" content="SkillSwap: scambia tempo e competenze nella tua città. Incontra persone, risolvi micro-task e accumula credito temporale." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo"><span>SS</span></div>
+        <div>
+          <div style="font-weight:700">SkillSwap</div>
+          <div style="font-size:13px;color:var(--muted)">scambia tempo, non denaro</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#how">Come funziona</a>
+        <a href="#features">Caratteristiche</a>
+        <a href="#contact">Contatti</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Scambia una competenza. Guadagna tempo. Aiuta la tua comunità.</h1>
+        <p>SkillSwap connette persone che vogliono insegnare o ricevere aiuto su micro-competenze. Zero soldi: solo tempo e reputazione.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.getElementById('panel').scrollIntoView({behavior:'smooth'})">Trova uno scambio</button>
+          <button class="btn ghost" onclick="openModal()">Demo onboarding</button>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="flex:1">
+            <div class="note">Media credito della tua zona</div>
+            <div class="meter" aria-hidden><i id="meterBar"></i></div>
+          </div>
+          <div style="min-width:120px;text-align:right">
+            <div style="font-weight:700">+12 h</div>
+            <div class="note">crediti disponibili</div>
+          </div>
+        </div>
+      </div>
+
+      <aside id="panel" class="card panel">
+        <div style="font-weight:700;margin-bottom:6px">Prova: trova qualcuno che ti insegni Python</div>
+        <div class="input-group">
+          <input id="skillInput" placeholder="es. Python, Chitarra, Falegnameria" value="Python" />
+          <select id="distSelect">
+            <option>500m</option>
+            <option>2 km</option>
+            <option>10 km</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn" id="findBtn">Trova match</button>
+          <button class="btn ghost" onclick="simulateCredit()">Aumenta crediti</button>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="note">Risultati vicini</div>
+          <div class="matches" id="matches"></div>
+        </div>
+
+        <div style="margin-top:12px" class="note">
+          Questo demo è statico: per il progetto finale collega una API con i profili reali e autenticazione.
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <section id="features" class="features">
+        <div class="feature card">
+          <h3>Timebank & Reputazione</h3>
+          <p>Ogni ora scambiata diventa credito, visibile sul profilo. Rating in micro-feedback dopo ogni incontro.</p>
+        </div>
+        <div class="feature card">
+          <h3>Micro-sfide</h3>
+          <p>Piccoli task guidati (30-60 min) per aumentare fiducia: 'Impara 5 comandi Git' — prova e ottieni badge.</p>
+        </div>
+        <div class="feature card">
+          <h3>Match locale</h3>
+          <p>Geolocalizzazione con rispetto della privacy: scegli il raggio di ricerca e preferenze di incontro (online/in persona).</p>
+        </div>
+      </section>
+
+      <section id="how" class="card how" style="margin-bottom:14px">
+        <div style="flex:1">
+          <h2>Come funziona</h2>
+          <ol>
+            <li>Registrati con competenze e disponibilità.</li>
+            <li>Scegli una micro-attività o proponi uno scambio.</li>
+            <li>Incontra e scambia tempo; lascia feedback.</li>
+          </ol>
+        </div>
+        <div style="width:320px">
+          <h3>Esempio rapido</h3>
+          <div class="card" style="padding:12px">
+            <div style="font-weight:700">Hai 2h — Vuoi imparare Python?</div>
+            <div class="note">Spendi 1h per una lezione e guadagni 1h insegnando chitarra a qualcun altro.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="contact">
+        <h3>Testimonianze</h3>
+        <p class="note">"Ho imparato le basi del Figma in due sessioni e ora lo insegno ai vicini" — Martina</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="note">© SkillSwap — Squagliati</div>
+      <div class="note">Built with ❤️</div>
+    </footer>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h2>Onboarding (demo)</h2>
+      <ol>
+        <li>Inserisci 3 competenze che sai fare.</li>
+        <li>Scegli la tua disponibilità settimanale (es. 2h martedì sera).</li>
+        <li>Aggiungi una foto e una breve descrizione personale.</li>
+      </ol>
+      <div class="modal-actions">
+        <button class="btn ghost" onclick="closeModal()">Chiudi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
